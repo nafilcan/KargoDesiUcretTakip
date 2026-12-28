@@ -83,3 +83,4 @@ KargoDesiUcretTakip/
    ```bash
    dotnet run --project src/KargoDesiUcretTakip
    ```
+-girdi dogrulama ve gecersiz deger dokumante edildi.
