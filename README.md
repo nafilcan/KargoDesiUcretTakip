@@ -84,3 +84,4 @@ KargoDesiUcretTakip/
    dotnet run --project src/KargoDesiUcretTakip
    ```
 -ucret siralama (Array.Sort) ve hasılat özeti kontrol edildi
+-ozyinelemeli aktarma ek ücreti hesabı ve README dosyasına eklendi.
