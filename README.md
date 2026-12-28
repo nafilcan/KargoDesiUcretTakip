@@ -85,3 +85,5 @@ KargoDesiUcretTakip/
    ```
 -ucret siralama (Array.Sort) ve hasılat özeti kontrol edildi
 -ozyinelemeli aktarma ek ücreti hesabı ve README dosyasına eklendi.
+-girdi dogrulama ve gecersiz deger dokumante edildi.
+-gonderi listeleme ve takıp no / alici arama modulu aciklamasi eklendi.
