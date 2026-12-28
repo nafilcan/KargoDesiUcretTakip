@@ -1,41 +1,85 @@
 # Kargo Desi ve Ücret Takip Sistemi
 
-BLI 1117 Programlama Temelleri proje taslağı. C# ve .NET 8 konsol uygulamasıdır. Gönderileri bellekte dizilerde tutar; gönderi oluşturma, listeleme, arama, ücret sıralama ve hasılat özeti sunar.
+**BLI 1117 Programlama Temelleri** dersi kapsamında ekip olarak geliştirilen C# ve .NET 8 konsol uygulamasıdır. Gönderileri bellekte dizilerde tutarak kayıt oluşturma, listeleme, arama, ücret sıralama ve hasılat özeti işlemlerini gerçekleştirir.
 
-## Çalıştırma
+## Ders ve Proje Bilgileri
 
-Visual Studio'da `KargoDesiUcretTakip.sln` dosyasını açıp başlangıç projesi olarak `KargoDesiUcretTakip` projesini çalıştırın. .NET 8 SDK kuruluysa terminalde proje klasöründe `dotnet run --project src/KargoDesiUcretTakip` komutu da kullanılabilir.
+- **Üniversite / MYO:** Manisa Celal Bayar Üniversitesi — Kırkağaç Meslek Yüksekokulu
+- **Bölüm / Program:** Bilgisayar Teknolojileri Bölümü — Bilgisayar Programcılığı Programı
+- **Dönem:** 2026–2027 Güz Yarıyılı
+- **Ders:** BLI 1117 Programlama Temelleri
+- **Ders Sorumlusu:** Öğr. Grv. Dr. Murat Albayrak
+- **Depo Bağlantısı:** https://github.com/nafilcan/KargoDesiUcretTakip
 
-## Hesaplama kabulleri
+## Ekip Üyeleri ve Görev Dağılımı
 
-Ödev metni desi eşiklerini ve ücret tarifesini belirtmiyor. Bu örnekte eşikler 10 ve 30 desi; küçük/orta/büyük taban ücretler sırasıyla 60/90/130 TL; her aktarma bölgesi ek ücreti 8 TL alınmıştır. Ders sorumlusunun verdiği tarife varsa `Program.cs` içindeki sabitleri ve `DeterminePackage` eşiklerini ona göre değiştirin. Desi, `(en × boy × yükseklik) / 3000` formülüyle hesaplanır.
+- **Nafilcan Ordu** (`@nafilcan`) — Depo Sahibi / Proje kurulumu, entegrasyon ve dokümantasyon
+- **2. Zarife Gül Kaya** (`@Zarifegulkaya`) — *(Kendi görevini yaz)*
+- **3. Cemre Öğüt** (`@cemre1905`) — *(Kendi görevini yaz)*
 
-## Gereksinim eşlemesi
+> Ekip çalışmaları ayrı branch veya fork üzerinden yürütülerek Pull Request (PR) ile `main` dalına birleştirilir.
 
-- `const` ücret ve kapasite değerleri; yerel ve metot kapsamındaki değişkenler.
-- Menüde `switch`, ücret sınıfında `if/else`, kayıt gezmede `for` ve `foreach`.
-- Gönderi ve ücret dizileri; ücret sıralamasında `Array.Sort` ile kayıtların birlikte taşınması.
-- Boyut ve aktarma adedi girişinde `TryParse` ve tekrar isteme döngüsü.
-- Takip kodu eşitliği ve alıcı adında `Contains` ile arama.
-- Aktarma bölgeleri için taban koşullu `CalculateTransferFeeRecursive` metodu.
-- Kayıtlar yalnızca program belleğinde tutulur; uygulama kapatılınca silinir.
+## Uygulama Özellikleri
 
-## Teslim raporundaki boş bırakılan gerçek kanıtlar
+- Yeni gönderi kaydı oluşturma ve bellekte dizilerde saklama
+- Boyut ve aktarma bölgesi girişlerinde geçersiz/negatif değere karşı döngüsel doğrulama
+- Tüm gönderileri listeleme ve hasılat özeti görüntüleme
+- Takip numarası (tam eşleşme) ve alıcı adına (`Contains`) göre arama
+- Gönderileri toplam ücrete göre sıralama
+- Aktarma bölgesi sayısına göre öz yinelemeli (recursive) ek ücret hesaplama
 
-Rapor şablonunda ekip üyeleri, gerçek sertifika doğrulama numaraları, GitHub depo/PR/commit bağlantıları, Visual Studio hata ayıklama ekran görüntüsü ve video bağlantısı için alanlar bırakılmıştır. Bunlar ekip tarafından kendi hesapları ve gerçek çalışmalarıyla tamamlanmalıdır. Her üyenin kendi hesabıyla en az iki anlamlı commit yapması gerekir; hazır kodu ekipçe inceleyip anlamlı bölümlere ayırın ve katkıları kendi commitlerinizde gösterin.
+## Hesaplama Kuralları ve Örnek
 
-## Ekip iş akışı önerisi
+- **Desi formülü:** `(En × Boy × Yükseklik) / 3000` (cm cinsinden)
+- **Paket sınıfları ve taban ücretler (`DeterminePackage` — `if/else`):**
+  - Küçük (≤ 10 desi): 60 TL
+  - Orta (> 10 ve ≤ 30 desi): 90 TL
+  - Büyük (> 30 desi): 130 TL
+- **Aktarma ek ücreti:** Her aktarma bölgesi için 8 TL (`CalculateTransferFeeRecursive` metodu ile hesaplanır)
 
-1. Depo sahibinin herkese açık GitHub deposu açıp bu proje dosyalarını yüklemesi.
-2. Diğer üyenin depoyu fork etmesi veya collaborator olarak ayrı branch açması.
-3. Üyelerin kendi branch'lerinde inceledikleri/değiştirdikleri kod için en az iki ayrı, anlamlı commit oluşturması.
-4. Fork kullanan üyenin pull request açması; ekipçe gözden geçirip birleştirilmesi.
-5. Rapor ve video bağlantılarını yalnızca erişim izinleri doğrulandıktan sonra eklemeniz.
+**Örnek hesaplama:** `40 × 30 × 50 cm` ölçülerinde ve `2` aktarma bölgeli bir kargo:
+- Desi: `(40 × 30 × 50) / 3000 = 20 desi` → **Orta** paket (`90 TL`)
+- Aktarma ek ücreti: `2 × 8 = 16 TL`
+- Toplam ücret: `90 + 16 = 106 TL`
 
-## Video akışı (5 dakika üst sınırı)
+## Teknik Gereksinim Eşlemesi
 
-- 0:00–1:00: Problem, algoritma ve akış diyagramı.
-- 1:00–3:30: IDE'de programı çalıştırma; geçersiz boyut girişi, kayıt, arama, sıralama ve özyinelemeli ücret hesabını gösterme.
-- 3:30–5:00: Depo, branch/fork veya PR, commit geçmişi. Her ekip üyesi kendi bölümünü sesli anlatmalı.
+- **Sabitler ve değişken kapsamı:** `const` ücret/kapasite değerleri; yerel ve metot kapsamındaki değişkenler
+- **Karar ve döngü yapıları:** Menüde `switch`, paket sınıfında `if/else`, kayıt listeleme ve taramada `for` / `foreach`
+- **Giriş doğrulama:** Sayısal boyut ve aktarma adedi girişlerinde `TryParse` ile tekrar isteme döngüsü
+- **Diziler ve sıralama:** Gönderi ve ücret dizilerinin `Array.Sort` ile birlikte taşınarak sıralanması
+- **String işlemleri:** Takip kodu eşitliği ve alıcı adında `Contains` ile arama
+- **Öz yineleme (Recursion):** Aktarma bölgeleri için taban koşullu `CalculateTransferFeeRecursive` metodu
+- **Veri saklama:** Kayıtlar yalnızca program belleğinde tutulur; uygulama kapatıldığında silinir
 
-Bu teslim paketi bir çalışma taslağıdır. Raporu Teams'e yüklemeden önce yönergedeki ekip ve kanıt alanlarını tamamlayın.
+## Proje Yapısı
+
+```text
+KargoDesiUcretTakip/
+├── KargoDesiUcretTakip.sln
+├── src/
+│   └── KargoDesiUcretTakip/
+│       └── Program.cs          # Uygulama kaynak kodu
+├── AkisDiyagrami.svg           # Algoritma akış şeması
+├── .gitignore
+└── README.md
+```
+
+## Akış Diyagramı
+
+![Akış Diyagramı](AkisDiyagrami.svg)
+
+## Kurulum ve Çalıştırma
+
+**Gereksinimler:** .NET 8 SDK (veya Visual Studio 2022)
+
+1. Depoyu bilgisayarınıza indirin:
+   ```bash
+   git clone [https://github.com/nafilcan/KargoDesiUcretTakip.git](https://github.com/nafilcan/KargoDesiUcretTakip.git)
+   cd KargoDesiUcretTakip
+   ```
+2. **Visual Studio ile:** `KargoDesiUcretTakip.sln` dosyasını açın, başlangıç projesi olarak `KargoDesiUcretTakip` seçiliyken `F5` ile çalıştırın.
+3. **Terminal ile:**
+   ```bash
+   dotnet run --project src/KargoDesiUcretTakip
+   ```
