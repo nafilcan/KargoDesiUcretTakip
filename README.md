@@ -13,9 +13,9 @@
 
 ## Ekip Üyeleri ve Görev Dağılımı
 
-- **Nafilcan Ordu** (`@nafilcan`) — Depo Sahibi / Proje kurulumu, entegrasyon ve dokümantasyon
-- **2. Zarife Gül Kaya** (`@Zarifegulkaya`) — *(Kendi görevini yaz)*
-- **3. Cemre Öğüt** (`@cemre1905`) — *(Kendi görevini yaz)*
+- **Nafilcan Ordu** (`@nafilcan`) — Depo Sahibi 
+- **2. Zarife Gül Kaya** (`@Zarifegulkaya`)
+- **3. Cemre Öğüt** (`@cemre1905`) 
 
 > Ekip çalışmaları ayrı branch veya fork üzerinden yürütülerek Pull Request (PR) ile `main` dalına birleştirilir.
 
