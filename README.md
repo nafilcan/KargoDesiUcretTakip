@@ -83,3 +83,4 @@ KargoDesiUcretTakip/
    ```bash
    dotnet run --project src/KargoDesiUcretTakip
    ```
+-ucret siralama (Array.Sort) ve hasılat özeti kontrol edildi
