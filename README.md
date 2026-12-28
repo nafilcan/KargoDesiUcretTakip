@@ -84,3 +84,4 @@ KargoDesiUcretTakip/
    dotnet run --project src/KargoDesiUcretTakip
    ```
 -girdi dogrulama ve gecersiz deger dokumante edildi.
+-gonderi listeleme ve takıp no / alici arama modulu aciklamasi eklendi.
